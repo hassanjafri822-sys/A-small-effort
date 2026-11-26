@@ -1,44 +1,41 @@
-const canvas = document.getElementById("rain");
+const canvas = document.getElementById("rainCanvas");
 const ctx = canvas.getContext("2d");
 
-const button = document.getElementById("forgiveBtn");
-const opening = document.querySelector(".opening-screen");
+const lastButton = document.getElementById("lastButton");
 
-let width;
-let height;
-let drops = [];
+const finalMessage = document.getElementById("finalMessage");
+const ending = document.getElementById("ending");
+
+let rain = [];
+let rainIntensity = 0.45;
 
 function resizeCanvas() {
 
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 
-    width = window.innerWidth;
-    height = window.innerHeight;
-
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    createRain();
 }
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
 
 
 function createRain() {
 
-    drops = [];
+    rain = [];
 
-    for (let i = 0; i < 230; i++) {
+    const count = Math.floor(window.innerWidth * rainIntensity);
 
-        drops.push({
+    for (let i = 0; i < count; i++) {
 
-            x: Math.random() * width,
-            y: Math.random() * height,
+        rain.push({
 
-            length: Math.random() * 20 + 10,
-            speed: Math.random() * 7 + 5,
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
 
-            opacity: Math.random() * 0.35 + 0.1
+            length: Math.random() * 15 + 8,
+            speed: Math.random() * 4 + 3
 
         });
 
@@ -49,33 +46,30 @@ function createRain() {
 
 function drawRain() {
 
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    drops.forEach(drop => {
+    ctx.strokeStyle = "rgba(180, 215, 230, 0.35)";
+    ctx.lineWidth = 0.7;
+
+    rain.forEach(drop => {
 
         ctx.beginPath();
-
-        ctx.strokeStyle =
-            `rgba(190, 215, 235, ${drop.opacity})`;
-
-        ctx.lineWidth = 1;
 
         ctx.moveTo(drop.x, drop.y);
 
         ctx.lineTo(
-            drop.x - 2,
+            drop.x - 1,
             drop.y + drop.length
         );
 
         ctx.stroke();
 
         drop.y += drop.speed;
-        drop.x -= 0.8;
 
-        if (drop.y > height) {
+        if (drop.y > canvas.height) {
 
-            drop.y = -drop.length;
-            drop.x = Math.random() * width;
+            drop.y = -20;
+            drop.x = Math.random() * canvas.width;
 
         }
 
@@ -86,20 +80,31 @@ function drawRain() {
 }
 
 
-window.addEventListener("resize", resizeCanvas);
-
-resizeCanvas();
+createRain();
 drawRain();
 
 
-/* THE SCREEN ROLLS UP */
+lastButton.addEventListener("click", () => {
 
-button.addEventListener("click", () => {
+    lastButton.disabled = true;
 
-    if (button.disabled) return;
+    finalMessage.classList.add("visible");
 
-    button.disabled = true;
+    ending.classList.add("visible");
 
-    opening.classList.add("roll-away");
+    canvas.style.opacity = "0.08";
+
+    document.querySelector(".blue-glow").style.opacity = "1";
+
+    setTimeout(() => {
+
+        ending.scrollIntoView({
+
+            behavior: "smooth",
+            block: "center"
+
+        });
+
+    }, 500);
 
 });

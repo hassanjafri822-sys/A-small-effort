@@ -1,63 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Something I Want You to See</title>
+    <title>After The Rain</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
-    <div class="cinema">
+    <main class="final-scene">
 
-        <!-- SCENE 1 IS LOADED BEHIND THE OPENING -->
+        <div class="city-background"></div>
+        <div class="blue-glow"></div>
+        <div class="fog"></div>
+        <div class="vignette"></div>
 
-        <iframe
-            src="../scene1/index.html"
-            class="scene-frame"
-            title="Scene One">
-        </iframe>
+        <canvas id="rainCanvas"></canvas>
 
+        <section class="content">
 
-        <!-- OPENING SCREEN -->
+            <span class="chapter">03 — AFTER THE RAIN</span>
 
-        <div class="opening-screen">
-
-            <div class="background"></div>
-            <div class="fog"></div>
-            <div class="vignette"></div>
-            <div class="grain"></div>
-
-            <main class="content">
-
-                <p class="intro-text">
-                    Some things are difficult to say...
-                </p>
-
-                <button id="forgiveBtn" class="forgive-btn">
-                    <span>Please forgive me?</span>
-                    <div class="button-line"></div>
-                </button>
-
-            </main>
-
-            <div class="bottom-text">
-                A little something, from me to you.
+            <div class="divider">
+                <span></span>
+                <i>✦</i>
+                <span></span>
             </div>
 
-        </div>
+            <h1 id="mainTitle">
+                Without you<br>
+                There is no meaning of my life.
+            </h1>
 
+            <p class="description" id="description">
+             I know I messed up, and I am willing to do whatever it takes to earn back your trust.
+            </p>
 
-        <!-- RAIN CONTINUES OVER BOTH SCENES -->
+            <div class="final-message" id="finalMessage">
 
-        <canvas id="rain"></canvas>
+                <p>
+                    I know what i have done would have left a huge impact on you
+                    but please, can you give me one more chance? please
+                    I promise i wont do this again
+                </p>
 
-    </div>
+            </div>
+
+            <button id="lastButton">
+                One last thing... <span>→</span>
+            </button>
+
+            <div class="ending" id="ending">
+
+                <div class="ending-line"></div>
+
+                <h2>
+                    I really really love you.
+                </h2>
+
+                <span class="ending-caption">
+                    UNTIL THE SKY CLEARS.
+                </span>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <span>MADE WITH SINCERITY</span>
+        </footer>
+
+    </main>
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
